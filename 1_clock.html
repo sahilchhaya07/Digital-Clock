@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      #clock {
+        height: 50px;
+        width: 300px;
+        border-radius: 15px;
+        margin: 2%;
+        font-size: 40px;
+        background-color: rgb(2, 2, 2);
+        color: rgb(238, 243, 243);
+        transform: translate(45%, 20%);
+        box-shadow: 2px 2px 20px rgb(63, 65, 63);
+      }
+      #clc {
+        height: 300px;
+        width: 600px;
+        border: 2px solid black;
+        font-size: 40px;
+        text-align: center;
+        font-family: "Courier New", Courier, monospace;
+        box-shadow: 2px 2px 20px rgb(20, 11, 11);
+        align-self: center;
+        padding: 1px;
+        border-radius: 15px;
+        margin: 10px;
+        background-color: rgb(255, 255, 255);
+      }
+      body {
+        background-color: rgb(208, 208, 222);
+      }
+      #heading {
+        font-family: "Courier New", Courier, monospace;
+        text-shadow: 2px 2px 20px rgb(111, 107, 234);
+        background-color: rgb(208, 208, 222);
+      }
+    </style>
+  </head>
+  <body>
+    <h1 align="center" id="heading">java script clock</h1>
+    <center>
+      <div id="clc">
+        <p>digital clock</p>
+        <hr />
+        <div id="clock"></div>
+        <button onclick="color()">DARK MODE</button>
+        <button onclick="light()">LIGHT MODE</button>
+      </div>
+    </center>
+    <script>
+      function updateClock() {
+        let now = new Date();
+
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        document.getElementById("clock").innerHTML =
+          hours + " : " + minutes + " : " + seconds;
+      }
+
+      setInterval(updateClock, 1000);
+      updateClock();
+      function color() {
+        document.body.style.backgroundColor = "black";
+        document.getElementById("clc").style.backgroundColor = "grey";
+        document.getElementById("clc").style.color = "white";
+        document.getElementById("heading").style.backgroundColor = "black";
+        document.getElementById("heading").style.color = "white";
+        document.getElementById("clock").style.backgroundColor = "white";
+        document.getElementById("clock").style.color = "black";
+      }
+      function light() {
+        document.body.style.backgroundColor = "rgb(208, 208, 222)";
+        document.getElementById("clc").style.backgroundColor = "white";
+        document.getElementById("clc").style.color = "black";
+        document.getElementById("heading").style.backgroundColor =
+          "rgb(208, 208, 222)";
+        document.getElementById("heading").style.color = "black";
+        document.getElementById("clock").style.backgroundColor = "black";
+        document.getElementById("clock").style.color = "white";
+      }
+    </script>
+  </body>
+</html>
